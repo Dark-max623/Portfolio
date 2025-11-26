@@ -1,5 +1,7 @@
 import React from 'react'
 import { motion } from 'framer-motion'
+// Direct import - make sure the path is correct
+import profileImage from '../assets/images/bob3.jpg'
 
 const About = () => {
   const containerVariants = {
@@ -21,12 +23,6 @@ const About = () => {
     }
   }
 
-  // Import the specific profile picture
-  const profileImage = import.meta.glob('../assets/images/bob3.jpg', { eager: true });
-  const profileImagePath = Object.keys(profileImage).length > 0 
-    ? Object.keys(profileImage)[0] 
-    : null;
-
   return (
     <section id="about" className="section-padding bg-white dark:bg-dark-900">
       <div className="container-custom">
@@ -43,19 +39,12 @@ const About = () => {
             variants={itemVariants}
           >
             <div className="relative w-80 h-80 mx-auto">
-              {/* Profile Picture - Dynamic */}
-              {profileImagePath ? (
-                <img
-                  src={new URL(profileImagePath, import.meta.url).href}
-                  alt="Bob Mochama"
-                  className="w-full h-full rounded-2xl object-cover shadow-2xl"
-                />
-              ) : (
-                // Fallback placeholder
-                <div className="w-full h-full rounded-2xl bg-gradient-to-br from-primary-400 to-blue-600 flex items-center justify-center text-white text-2xl font-bold shadow-2xl text-center p-4">
-                  Bob Mochama
-                </div>
-              )}
+              {/* Profile Picture - Fixed */}
+              <img
+                src={profileImage}
+                alt="Bob Mochama"
+                className="w-full h-full rounded-2xl object-cover shadow-2xl"
+              />
               
               {/* Decorative Elements */}
               <motion.div
